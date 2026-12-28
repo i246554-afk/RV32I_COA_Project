@@ -1,0 +1,5 @@
+vlib work
+vlog *.v
+vsim work.testbench
+add wave -r /testbench/*
+run -all
