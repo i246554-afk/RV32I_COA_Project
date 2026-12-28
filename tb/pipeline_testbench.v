@@ -92,7 +92,9 @@ module pipeline_testbench #(
     initial begin
         trace_fd=$fopen(TRACE_TEXT,"w");
         if(trace_fd==0) $fatal(1,"Cannot open trace file");
+        `ifndef MODELSIM
         $dumpfile(TRACE); $dumpvars(0,pipeline_testbench);
+        `endif
         #12; reset=0;
         wait(sc_done && dy_done && st_done);
         @(negedge clk); // all nonblocking writes have settled

@@ -73,6 +73,36 @@ public class LogisimCheck {
         System.out.println("PASS "+circuit+": "+passed+" vectors");
         return passed;
     }
+    static void pulse(String clock) {
+        drive(clock,0); settle(); drive(clock,1); settle(); drive(clock,0); settle();
+    }
+    static void sequentialBlocks(Project project,LogisimFile file) {
+        open(project,file,"regsiter32_file");
+        drive("CLK",0); drive("RegWEn",1); drive("AddrD",1); drive("DataD",10); pulse("CLK");
+        drive("AddrD",31); drive("DataD",0xffffffffL); pulse("CLK");
+        drive("AddrD",0); drive("DataD",0x12345678); pulse("CLK");
+        drive("RegWEn",0); drive("AddrD",2); drive("DataD",11); pulse("CLK");
+        drive("AddrA",1); drive("AddrB",31); settle(); expect("DataA",10); expect("DataB",0xffffffffL);
+        drive("AddrA",0); drive("AddrB",2); settle(); expect("DataA",0); expect("DataB",0);
+        System.out.println("PASS Register file: write x1/x31, ignore x0 and disabled write");
+
+        open(project,file,"Data_Memory");
+        drive("Clk",0); drive("Address",20); drive("Write_Data",0xdeadbeefL); drive("Func3",2); drive("Write_en",1); pulse("Clk");
+        drive("Write_en",0); settle(); expect("Read_Data",0xdeadbeefL);
+        drive("Func3",0); settle(); expect("Read_Data",0xffffffefL);
+        drive("Func3",4); settle(); expect("Read_Data",0xef);
+        drive("Func3",1); settle(); expect("Read_Data",0xffffbeefL);
+        drive("Address",21); drive("Write_Data",0xaa); drive("Func3",0); drive("Write_en",1); pulse("Clk");
+        drive("Write_en",0); drive("Address",20); drive("Func3",2); settle(); expect("Read_Data",0xdeadaaefL);
+        System.out.println("PASS Data memory: word, signed/unsigned byte, signed half, byte-lane store");
+
+        open(project,file,"Program_Counter");
+        drive("Clock",0); drive("Reset",1); settle(); expect("PC",0);
+        drive("Reset",0); drive("NextPC",4); pulse("Clock"); expect("PC",4); expect("PC_Plus4",8);
+        drive("NextPC",8); pulse("Clock"); expect("PC",8);
+        drive("NextPC",0x40); pulse("Clock"); expect("PC",0x40); expect("PC_Plus4",0x44);
+        System.out.println("PASS PC: reset, +4 stepping, redirected target");
+    }
     public static void main(String[] args) {
         try { run(args); System.exit(0); }
         catch (Throwable failure) { failure.printStackTrace(); System.exit(1); }
@@ -84,6 +114,8 @@ public class LogisimCheck {
         try {
             vectors(project,file,"ALU_32","logisim/vectors/alu.txt");
             vectors(project,file,"Branch_Comparator","logisim/vectors/branch.txt");
+            vectors(project,file,"Immediate_Generator","logisim/vectors/immediate.txt");
+            sequentialBlocks(project,file);
             open(project,file,"main");
             drive("Reset",1); settle(); tick(); tick();
             drive("Reset",0); settle();

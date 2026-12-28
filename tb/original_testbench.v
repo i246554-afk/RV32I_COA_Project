@@ -46,12 +46,14 @@ module original_testbench;
     endtask
 
     initial begin
+        `ifndef MODELSIM
         `ifdef ORIGINAL_PIPELINE
         $dumpfile("results/original_pipeline.vcd");
         `else
         $dumpfile("results/original.vcd");
         `endif
         $dumpvars(0, original_testbench);
+        `endif
         errors = 0;
         clk = 1'b0;
         reset = 1'b1;
