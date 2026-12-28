@@ -29,7 +29,7 @@ module control_unit(
         wb_sel = 2'b01;
 
         case (opcode)
-            7'b0110011: begin // R-type
+            7'b0110011: begin
                 reg_write = 1'b1;
                 case (funct3)
                     3'b000: alu_sel = funct7_bit5 ? 4'b0001 : 4'b0000;
@@ -44,7 +44,7 @@ module control_unit(
                 endcase
             end
 
-            7'b0010011: begin // I-type ALU
+            7'b0010011: begin
                 reg_write = 1'b1;
                 b_sel = 1'b1;
                 imm_sel = 3'b000;
@@ -61,7 +61,7 @@ module control_unit(
                 endcase
             end
 
-            7'b0000011: begin // Loads
+            7'b0000011: begin
                 reg_write = 1'b1;
                 b_sel = 1'b1;
                 imm_sel = 3'b000;
@@ -69,21 +69,21 @@ module control_unit(
                 wb_sel = 2'b00;
             end
 
-            7'b0100011: begin // Stores
+            7'b0100011: begin
                 b_sel = 1'b1;
                 imm_sel = 3'b001;
                 alu_sel = 4'b0000;
                 mem_write = 1'b1;
             end
 
-            7'b1100011: begin // Branches
+            7'b1100011: begin
                 a_sel = 1'b1;
                 b_sel = 1'b1;
                 imm_sel = 3'b010;
                 alu_sel = 4'b0000;
             end
 
-            7'b1101111: begin // JAL
+            7'b1101111: begin
                 imm_sel = 3'b100;
                 reg_write = 1'b1;
                 a_sel = 1'b1;
@@ -92,7 +92,7 @@ module control_unit(
                 alu_sel = 4'b0000;
             end
 
-            7'b1100111: begin // JALR
+            7'b1100111: begin
                 imm_sel = 3'b000;
                 reg_write = 1'b1;
                 b_sel = 1'b1;
@@ -100,14 +100,14 @@ module control_unit(
                 alu_sel = 4'b0000;
             end
 
-            7'b0110111: begin // LUI
+            7'b0110111: begin
                 reg_write = 1'b1;
                 imm_sel = 3'b011;
                 b_sel = 1'b1;
                 alu_sel = 4'b1010;
             end
 
-            7'b0010111: begin // AUIPC
+            7'b0010111: begin
                 reg_write = 1'b1;
                 imm_sel = 3'b011;
                 a_sel = 1'b1;
@@ -117,7 +117,7 @@ module control_unit(
 
             default: begin end
         endcase
-        // Unsupported encodings have no architectural side effect.
+
         if (opcode == 7'b0110011 &&
             !(instruction[31:25] == 7'b0000000 ||
               (instruction[31:25] == 7'b0100000 && (funct3 == 0 || funct3 == 5))))

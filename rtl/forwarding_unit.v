@@ -1,5 +1,5 @@
-// Choose the newest available value for each EX source register.
-// 00 = ID/EX operand, 10 = EX/MEM, 01 = MEM/WB.
+
+
 module forwarding_unit(
     input [4:0] rs1, rs2,
     input use_rs1, use_rs2,

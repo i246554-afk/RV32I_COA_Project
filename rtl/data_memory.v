@@ -1,6 +1,6 @@
-// 4 KiB little-endian byte-addressable RAM. Asynchronous reads,
-// synchronous writes. Only in-range, naturally aligned accesses supported.
-// RAM starts at zero and persists across CPU reset; reset gates stores at top.
+
+
+
 module data_memory(
     input clk, mem_write,
     input [2:0] funct3,

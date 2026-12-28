@@ -1,4 +1,4 @@
-// Distinguish real register operands from immediate bits in the same fields.
+
 module source_usage(input [6:0] opcode, output reg use_rs1, use_rs2);
     always @(*) begin
         use_rs1 = 0;

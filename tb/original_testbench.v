@@ -61,7 +61,7 @@ module original_testbench;
         reset = 1'b0;
 
         `ifndef ORIGINAL_PIPELINE
-        // SUB check: x8 = x2 - x1 = 20 - 10 = 10 (x8 is overwritten later)
+
         #88;
         check_reg(8, 32'h0000000A);
         if (dut.registers.registers[8] === 32'h0000000A)

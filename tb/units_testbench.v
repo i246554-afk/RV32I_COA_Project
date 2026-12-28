@@ -9,7 +9,7 @@ module units_testbench;
     reg idvalid,exvalid;
     wire stall;
     hazard_detection hd(idvalid,use1,use2,rs1,rs2,exvalid,exload,exrd,stall);
-    reg [31:0] fetch_pc=32'h20, fetch_inst=32'hfe000ee3; // beq x0,x0,-4
+    reg [31:0] fetch_pc=32'h20, fetch_inst=32'hfe000ee3;
     reg update_valid=0,update_taken=0;
     wire [31:0] pred;
     wire taken;
@@ -33,7 +33,7 @@ module units_testbench;
         rs1=5; rs2=5; exrd=5; wbrd=5;
         use1=1; use2=1; exwen=1; exload=0; wbwen=1; idvalid=1; exvalid=1;
         $display("Forwarding and hazard logic");
-        #1; forwards(2,2); // EX/MEM more recent than MEM/WB
+        #1; forwards(2,2);
         exwen=0; forwards(1,1);
         exwen=1; exload=1; forwards(0,0); check_stall(1);
         use1=0; use2=0; check_stall(0); forwards(0,0);

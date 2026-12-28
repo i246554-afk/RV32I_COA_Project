@@ -1,6 +1,6 @@
 `timescale 1ns/1ps
-// Compare both pipeline modes against single-cycle retirement order and final
-// state, then compare memory signatures against independent expected values.
+
+
 module pipeline_testbench #(
     parameter PROGRAM = "programs/isa.hex",
     parameter EXPECTED = "programs/isa.expected",
@@ -60,8 +60,8 @@ module pipeline_testbench #(
         if (cycles>=500) $fatal(1,"Timeout: terminal address not retired");
     end
 
-    // Explicit cycle-level check: when an interlock is asserted the fetch
-    // address and ID instruction hold, and EX becomes invalid at next edge.
+
+
     reg [31:0] saved_pc, saved_id;
     always @(posedge clk) if (!reset) begin
         if (dy_stall && !dy_flush) begin
@@ -97,7 +97,7 @@ module pipeline_testbench #(
         `endif
         #12; reset=0;
         wait(sc_done && dy_done && st_done);
-        @(negedge clk); // all nonblocking writes have settled
+        @(negedge clk);
         if (sc_count!=dy_count || sc_count!=st_count)
             $fatal(1,"Different retirement counts: %0d %0d %0d",sc_count,dy_count,st_count);
         for(i=0;i<sc_count;i=i+1)

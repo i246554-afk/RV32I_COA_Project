@@ -1,5 +1,5 @@
-// A load in EX produces data only at the end of MEM. Hold PC and IF/ID
-// for one cycle and insert a bubble in ID/EX when ID actually uses its rd.
+
+
 module hazard_detection(
     input id_valid, id_use_rs1, id_use_rs2,
     input [4:0] id_rs1, id_rs2,

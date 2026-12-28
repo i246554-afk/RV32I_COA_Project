@@ -1,5 +1,5 @@
-// In-order five-stage RV32I teaching processor: IF, ID, EX, MEM, WB.
-// Valid bits suppress all effects of bubbles and flushed instructions.
+
+
 module rv32i_pipeline #(
     parameter PROGRAM_FILE = "programs/original.hex",
     parameter DYNAMIC_PREDICTOR = 1
@@ -8,7 +8,7 @@ module rv32i_pipeline #(
     output [31:0] pc_out, instruction_out, alu_result_out,
     output stall, flush
 );
-    // IF
+
     wire [31:0] pc, inst, predicted_next_pc, next_pc;
     wire predicted_taken;
     program_counter pc_unit(clk, reset, next_pc, pc);
@@ -16,7 +16,7 @@ module rv32i_pipeline #(
     assign pc_out = pc;
     assign instruction_out = inst;
 
-    // IF/ID: instruction and the exact prediction made at fetch.
+
     reg if_id_valid;
     reg [31:0] if_id_pc, if_id_inst, if_id_pred;
     wire [4:0] id_rs1 = if_id_inst[19:15];
@@ -39,7 +39,7 @@ module rv32i_pipeline #(
     );
     immediate_generator imm_gen(if_id_inst, id_imm_sel, id_imm);
 
-    // ID/EX: source values, IDs, immediate, instruction, PC and control.
+
     reg id_ex_valid;
     reg [31:0] id_ex_pc, id_ex_inst, id_ex_pred, id_ex_a, id_ex_b, id_ex_imm;
     reg [4:0] id_ex_rs1, id_ex_rs2, id_ex_rd;
@@ -49,14 +49,14 @@ module rv32i_pipeline #(
     reg [1:0] id_ex_wb_sel;
     wire ex_is_load = id_ex_reg_write && id_ex_wb_sel == 0;
 
-    // EX/MEM: completed ALU work, forwarded store data and remaining control.
+
     reg ex_mem_valid, ex_mem_reg_write, ex_mem_mem_write;
     reg [31:0] ex_mem_pc, ex_mem_inst, ex_mem_alu, ex_mem_store;
     reg [4:0] ex_mem_rd;
     reg [1:0] ex_mem_wb_sel;
     wire ex_mem_is_load = ex_mem_wb_sel == 0;
 
-    // MEM/WB: final write-back value, destination, retirement metadata.
+
     reg mem_wb_valid, mem_wb_reg_write;
     reg [4:0] mem_wb_rd;
     reg [31:0] mem_wb_pc, mem_wb_inst, mem_wb_value;
@@ -66,11 +66,11 @@ module rv32i_pipeline #(
         .read_addr1(id_rs1), .read_addr2(id_rs2), .write_addr(mem_wb_rd),
         .write_data(mem_wb_value), .read_data1(rf_a), .read_data2(rf_b)
     );
-    // WB-to-ID bypass: an instruction in ID and producer in WB share an edge.
+
     assign id_a = (wb_write && mem_wb_rd != 0 && mem_wb_rd == id_rs1) ? mem_wb_value : rf_a;
     assign id_b = (wb_write && mem_wb_rd != 0 && mem_wb_rd == id_rs2) ? mem_wb_value : rf_b;
 
-    // EX: forwarding is BEFORE operand muxes and also serves branches/stores.
+
     wire [1:0] forward_a, forward_b;
     wire [31:0] ex_mem_forward = ex_mem_wb_sel == 2 ? ex_mem_pc + 4 : ex_mem_alu;
     forwarding_unit forwarding(
@@ -94,7 +94,7 @@ module rv32i_pipeline #(
     wire [31:0] ex_target = id_ex_inst[6:0] == 7'b1100111 ?
                            {ex_result[31:1], 1'b0} : ex_result;
     wire [31:0] actual_next_pc = ex_taken ? ex_target : id_ex_pc + 4;
-    // Compare full addresses, not just direction (JALR target may differ).
+
     assign flush = id_ex_valid && (actual_next_pc != id_ex_pred) && !reset;
     wire ex_branch = id_ex_inst[6:0] == 7'b1100011 &&
                      (id_ex_inst[14:12] <= 1 || id_ex_inst[14:12] >= 4);
@@ -107,10 +107,10 @@ module rv32i_pipeline #(
         if_id_valid, id_use_rs1, id_use_rs2, id_rs1, id_rs2,
         id_ex_valid, ex_is_load, id_ex_rd, stall
     );
-    // Older redirect takes priority over a younger data interlock.
+
     assign next_pc = flush ? actual_next_pc : stall ? pc : predicted_next_pc;
 
-    // MEM
+
     wire [31:0] mem_data;
     data_memory dmem(
         clk, ex_mem_valid && ex_mem_mem_write && !reset,
@@ -119,7 +119,7 @@ module rv32i_pipeline #(
     wire [31:0] mem_value = ex_mem_wb_sel == 0 ? mem_data :
                             ex_mem_wb_sel == 2 ? ex_mem_pc + 4 : ex_mem_alu;
 
-    // Pipeline registers: all sequential movement is on the rising edge.
+
     always @(posedge clk or posedge reset) begin
         if (reset) begin
             if_id_valid <= 0; if_id_pc <= 0; if_id_inst <= 0; if_id_pred <= 0;
@@ -135,7 +135,7 @@ module rv32i_pipeline #(
             mem_wb_valid <= 0; mem_wb_reg_write <= 0; mem_wb_rd <= 0;
             mem_wb_pc <= 0; mem_wb_inst <= 0; mem_wb_value <= 0;
         end else begin
-            // Older instructions always advance, even during stall/flush.
+
             mem_wb_valid <= ex_mem_valid; mem_wb_reg_write <= ex_mem_reg_write;
             mem_wb_rd <= ex_mem_rd; mem_wb_pc <= ex_mem_pc;
             mem_wb_inst <= ex_mem_inst; mem_wb_value <= mem_value;
@@ -146,11 +146,11 @@ module rv32i_pipeline #(
             ex_mem_store <= ex_b; ex_mem_rd <= id_ex_rd; ex_mem_wb_sel <= id_ex_wb_sel;
 
             if (flush) begin
-                // Kill the two younger instructions in ID and IF.
+
                 if_id_valid <= 0;
                 id_ex_valid <= 0;
             end else if (stall) begin
-                // IF/ID holds its old contents; inject exactly one EX bubble.
+
                 id_ex_valid <= 0;
             end else begin
                 if_id_valid <= 1; if_id_pc <= pc; if_id_inst <= inst;

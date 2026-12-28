@@ -1,4 +1,4 @@
-// ROM: 256 words (1 KiB), no aliasing beyond its address range.
+
 module instruction_memory #(parameter PROGRAM_FILE = "programs/original.hex") (
     input [31:0] address,
     output [31:0] instruction

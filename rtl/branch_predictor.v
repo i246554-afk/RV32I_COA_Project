@@ -1,7 +1,7 @@
-// 16-entry, PC-indexed 2-bit saturating branch history table.
-// 00 strong NT, 01 weak NT (reset), 10 weak T, 11 strong T.
-// Branch and JAL targets are calculated directly from instruction immediates;
-// JALR predicts fall-through, with target resolved from a forwarded rs1 in EX.
+
+
+
+
 module branch_predictor #(parameter DYNAMIC = 1) (
     input clk, reset,
     input [31:0] fetch_pc, fetch_inst,
@@ -17,7 +17,7 @@ module branch_predictor #(parameter DYNAMIC = 1) (
                          fetch_inst[30:25], fetch_inst[11:8], 1'b0};
     wire [31:0] j_imm = {{11{fetch_inst[31]}}, fetch_inst[31], fetch_inst[19:12],
                          fetch_inst[20], fetch_inst[30:21], 1'b0};
-    // DYNAMIC=0 uses always-not-taken conditional prediction for comparison.
+
     assign predicted_taken =
         (fetch_inst[6:0] == 7'b1101111) ||
         (fetch_inst[6:0] == 7'b1100011 &&
