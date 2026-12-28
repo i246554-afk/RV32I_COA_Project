@@ -83,168 +83,20 @@
     <a name="circuit" val="main" />
     <a name="circuitnamedboxfixedsize" val="true" />
     <a name="simulationFrequency" val="1.0" />
-    <comp lib="9" loc="(60,35)" name="Text">
-      <a name="text" val="RV32I SINGLE-CYCLE PROCESSOR" />
-      <a name="font" val="SansSerif bold 24" />
-      <a name="halign" val="left" />
-    </comp>
-    <comp lib="9" loc="(60,75)" name="Text">
-      <a name="text" val="FETCH / NEXT PC" />
-      <a name="font" val="SansSerif bold 15" />
-      <a name="halign" val="left" />
-    </comp>
-    <comp lib="9" loc="(610,75)" name="Text">
-      <a name="text" val="DECODE / REGISTER FILE" />
-      <a name="font" val="SansSerif bold 15" />
-      <a name="halign" val="left" />
-    </comp>
-    <comp lib="9" loc="(1180,75)" name="Text">
-      <a name="text" val="EXECUTE / MEMORY" />
-      <a name="font" val="SansSerif bold 15" />
-      <a name="halign" val="left" />
-    </comp>
-    <comp lib="0" loc="(90,115)" name="Clock">
-      <a name="appearance" val="classic" />
-      <a name="label" val="SystemClk" />
-    </comp>
-    <wire from="(90,115)" to="(150,115)" />
-    <comp lib="0" loc="(150,115)" name="Tunnel">
-      <a name="label" val="CLK" />
-      <a name="width" val="1" />
-      <a name="facing" val="west" />
-      <a name="labelfont" val="SansSerif plain 10" />
-    </comp>
-    <comp lib="0" loc="(90,165)" name="Pin">
-      <a name="appearance" val="classic" />
-      <a name="label" val="Reset" />
-      <a name="width" val="1" />
-      <a name="radix" val="2" />
-    </comp>
-    <wire from="(90,165)" to="(130,165)" />
-    <comp lib="0" loc="(130,165)" name="Tunnel">
-      <a name="label" val="Reset" />
-      <a name="width" val="1" />
-      <a name="facing" val="west" />
-      <a name="labelfont" val="SansSerif plain 12" />
-    </comp>
-    <comp loc="(430,230)" name="Program_Counter" />
-    <comp lib="0" loc="(150,230)" name="Tunnel">
-      <a name="label" val="NextPC" />
-      <a name="width" val="32" />
-      <a name="facing" val="east" />
-      <a name="labelfont" val="SansSerif plain 10" />
-    </comp>
-    <wire from="(150,230)" to="(210,230)" />
-    <comp lib="0" loc="(150,250)" name="Tunnel">
-      <a name="label" val="Reset" />
-      <a name="width" val="1" />
-      <a name="facing" val="east" />
-      <a name="labelfont" val="SansSerif plain 10" />
-    </comp>
-    <wire from="(150,250)" to="(210,250)" />
-    <comp lib="0" loc="(150,270)" name="Tunnel">
-      <a name="label" val="CLK" />
-      <a name="width" val="1" />
-      <a name="facing" val="east" />
-      <a name="labelfont" val="SansSerif plain 10" />
-    </comp>
-    <wire from="(150,270)" to="(210,270)" />
-    <wire from="(430,230)" to="(490,230)" />
-    <comp lib="0" loc="(490,230)" name="Tunnel">
-      <a name="label" val="PC_BUS" />
-      <a name="width" val="32" />
-      <a name="facing" val="west" />
-      <a name="labelfont" val="SansSerif plain 10" />
-    </comp>
-    <wire from="(430,250)" to="(490,250)" />
-    <comp lib="0" loc="(490,250)" name="Tunnel">
-      <a name="label" val="PC4" />
-      <a name="width" val="32" />
-      <a name="facing" val="west" />
-      <a name="labelfont" val="SansSerif plain 10" />
-    </comp>
-    <comp loc="(430,360)" name="Instruction_Memory" />
-    <comp lib="0" loc="(150,360)" name="Tunnel">
-      <a name="label" val="PC_BUS" />
-      <a name="width" val="32" />
-      <a name="facing" val="east" />
-      <a name="labelfont" val="SansSerif plain 10" />
-    </comp>
-    <wire from="(150,360)" to="(210,360)" />
-    <wire from="(430,360)" to="(490,360)" />
-    <comp lib="0" loc="(490,360)" name="Tunnel">
-      <a name="label" val="INST" />
-      <a name="width" val="32" />
-      <a name="facing" val="west" />
-      <a name="labelfont" val="SansSerif plain 10" />
-    </comp>
-    <comp lib="9" loc="(60,445)" name="Text">
-      <a name="text" val="Next PC mux and JALR alignment" />
-      <a name="font" val="SansSerif bold 13" />
-      <a name="halign" val="left" />
-    </comp>
-    <comp lib="2" loc="(250,490)" name="Multiplexer">
+    <comp name="Multiplexer" loc="(160,360)" lib="2">
       <a name="width" val="32" />
       <a name="select" val="1" />
     </comp>
-    <comp lib="0" loc="(160,480)" name="Tunnel">
-      <a name="label" val="PC4" />
-      <a name="width" val="32" />
-      <a name="facing" val="east" />
-      <a name="labelfont" val="SansSerif plain 10" />
-    </comp>
-    <wire from="(160,480)" to="(220,480)" />
-    <comp lib="0" loc="(160,500)" name="Tunnel">
-      <a name="label" val="ALU_BUS" />
-      <a name="width" val="32" />
-      <a name="facing" val="east" />
-      <a name="labelfont" val="SansSerif plain 10" />
-    </comp>
-    <wire from="(160,500)" to="(220,500)" />
-    <comp lib="0" loc="(230,540)" name="Tunnel">
-      <a name="label" val="PCSel" />
-      <a name="width" val="1" />
-      <a name="facing" val="north" />
-      <a name="labelfont" val="SansSerif plain 11" />
-    </comp>
-    <wire from="(230,510)" to="(230,540)" />
-    <wire from="(250,490)" to="(310,490)" />
-    <comp lib="0" loc="(310,490)" name="Tunnel">
-      <a name="label" val="RawPC" />
-      <a name="width" val="32" />
-      <a name="facing" val="west" />
-      <a name="labelfont" val="SansSerif plain 10" />
-    </comp>
-    <comp lib="1" loc="(430,600)" name="AND Gate">
+    <comp name="AND Gate" loc="(310,360)" lib="1">
       <a name="width" val="32" />
     </comp>
-    <comp lib="0" loc="(320,580)" name="Tunnel">
-      <a name="label" val="RawPC" />
-      <a name="width" val="32" />
-      <a name="facing" val="east" />
-      <a name="labelfont" val="SansSerif plain 10" />
-    </comp>
-    <wire from="(320,580)" to="(380,580)" />
-    <comp lib="0" loc="(310,620)" name="Constant">
+    <comp name="Constant" loc="(230,410)" lib="0">
       <a name="width" val="32" />
       <a name="value" val="0xfffffffe" />
     </comp>
-    <wire from="(310,620)" to="(380,620)" />
-    <wire from="(430,600)" to="(490,600)" />
-    <comp lib="0" loc="(490,600)" name="Tunnel">
-      <a name="label" val="NextPC" />
-      <a name="width" val="32" />
-      <a name="facing" val="west" />
-      <a name="labelfont" val="SansSerif plain 10" />
-    </comp>
-    <comp lib="0" loc="(660,160)" name="Tunnel">
-      <a name="label" val="INST" />
-      <a name="width" val="32" />
-      <a name="facing" val="east" />
-      <a name="labelfont" val="SansSerif plain 10" />
-    </comp>
-    <wire from="(660,160)" to="(720,160)" />
-    <comp lib="0" loc="(720,160)" name="Splitter">
+    <comp name="Program_Counter" loc="(600,360)" />
+    <comp name="Instruction_Memory" loc="(950,360)" />
+    <comp name="Splitter" loc="(1080,400)" lib="0">
       <a name="fanout" val="4" />
       <a name="incoming" val="32" />
       <a name="bit0" val="none" />
@@ -280,515 +132,41 @@
       <a name="bit30" val="none" />
       <a name="bit31" val="none" />
     </comp>
-    <wire from="(740,120)" to="(760,120)" />
-    <wire from="(760,120)" to="(760,100)" />
-    <wire from="(760,100)" to="(850,100)" />
-    <comp lib="0" loc="(850,100)" name="Tunnel">
-      <a name="label" val="RS1" />
-      <a name="width" val="5" />
-      <a name="facing" val="west" />
-      <a name="labelfont" val="SansSerif plain 11" />
-    </comp>
-    <wire from="(740,130)" to="(780,130)" />
-    <wire from="(780,130)" to="(850,130)" />
-    <comp lib="0" loc="(850,130)" name="Tunnel">
-      <a name="label" val="RS2" />
-      <a name="width" val="5" />
-      <a name="facing" val="west" />
-      <a name="labelfont" val="SansSerif plain 11" />
-    </comp>
-    <wire from="(740,140)" to="(780,140)" />
-    <wire from="(780,140)" to="(780,160)" />
-    <wire from="(780,160)" to="(850,160)" />
-    <comp lib="0" loc="(850,160)" name="Tunnel">
-      <a name="label" val="RD" />
-      <a name="width" val="5" />
-      <a name="facing" val="west" />
-      <a name="labelfont" val="SansSerif plain 11" />
-    </comp>
-    <wire from="(740,150)" to="(760,150)" />
-    <wire from="(760,150)" to="(760,190)" />
-    <wire from="(760,190)" to="(850,190)" />
-    <comp lib="0" loc="(850,190)" name="Tunnel">
-      <a name="label" val="FUNC3" />
-      <a name="width" val="3" />
-      <a name="facing" val="west" />
-      <a name="labelfont" val="SansSerif plain 11" />
-    </comp>
-    <comp loc="(970,250)" name="Register_File" />
-    <comp lib="0" loc="(690,250)" name="Tunnel">
-      <a name="label" val="RS1" />
-      <a name="width" val="5" />
-      <a name="facing" val="east" />
-      <a name="labelfont" val="SansSerif plain 10" />
-    </comp>
-    <wire from="(690,250)" to="(750,250)" />
-    <comp lib="0" loc="(690,270)" name="Tunnel">
-      <a name="label" val="RS2" />
-      <a name="width" val="5" />
-      <a name="facing" val="east" />
-      <a name="labelfont" val="SansSerif plain 10" />
-    </comp>
-    <wire from="(690,270)" to="(750,270)" />
-    <comp lib="0" loc="(690,290)" name="Tunnel">
-      <a name="label" val="RD" />
-      <a name="width" val="5" />
-      <a name="facing" val="east" />
-      <a name="labelfont" val="SansSerif plain 10" />
-    </comp>
-    <wire from="(690,290)" to="(750,290)" />
-    <comp lib="0" loc="(690,310)" name="Tunnel">
-      <a name="label" val="WB_BUS" />
-      <a name="width" val="32" />
-      <a name="facing" val="east" />
-      <a name="labelfont" val="SansSerif plain 10" />
-    </comp>
-    <wire from="(690,310)" to="(750,310)" />
-    <comp lib="0" loc="(690,330)" name="Tunnel">
-      <a name="label" val="RegWEn" />
-      <a name="width" val="1" />
-      <a name="facing" val="east" />
-      <a name="labelfont" val="SansSerif plain 10" />
-    </comp>
-    <wire from="(690,330)" to="(750,330)" />
-    <comp lib="0" loc="(690,350)" name="Tunnel">
-      <a name="label" val="CLK" />
-      <a name="width" val="1" />
-      <a name="facing" val="east" />
-      <a name="labelfont" val="SansSerif plain 10" />
-    </comp>
-    <wire from="(690,350)" to="(750,350)" />
-    <comp lib="0" loc="(690,370)" name="Tunnel">
-      <a name="label" val="Reset" />
-      <a name="width" val="1" />
-      <a name="facing" val="east" />
-      <a name="labelfont" val="SansSerif plain 10" />
-    </comp>
-    <wire from="(690,370)" to="(750,370)" />
-    <wire from="(970,250)" to="(1030,250)" />
-    <comp lib="0" loc="(1030,250)" name="Tunnel">
-      <a name="label" val="DataA" />
-      <a name="width" val="32" />
-      <a name="facing" val="west" />
-      <a name="labelfont" val="SansSerif plain 10" />
-    </comp>
-    <wire from="(970,270)" to="(1030,270)" />
-    <comp lib="0" loc="(1030,270)" name="Tunnel">
-      <a name="label" val="DataB" />
-      <a name="width" val="32" />
-      <a name="facing" val="west" />
-      <a name="labelfont" val="SansSerif plain 10" />
-    </comp>
-    <comp loc="(970,460)" name="Immediate_Generator" />
-    <comp lib="0" loc="(690,460)" name="Tunnel">
-      <a name="label" val="INST" />
-      <a name="width" val="32" />
-      <a name="facing" val="east" />
-      <a name="labelfont" val="SansSerif plain 10" />
-    </comp>
-    <wire from="(690,460)" to="(750,460)" />
-    <comp lib="0" loc="(690,480)" name="Tunnel">
-      <a name="label" val="ImmSel" />
-      <a name="width" val="3" />
-      <a name="facing" val="east" />
-      <a name="labelfont" val="SansSerif plain 10" />
-    </comp>
-    <wire from="(690,480)" to="(750,480)" />
-    <wire from="(970,460)" to="(1030,460)" />
-    <comp lib="0" loc="(1030,460)" name="Tunnel">
-      <a name="label" val="IMM" />
-      <a name="width" val="32" />
-      <a name="facing" val="west" />
-      <a name="labelfont" val="SansSerif plain 10" />
-    </comp>
-    <comp loc="(1550,125)" name="Branch_Comparator" />
-    <comp lib="0" loc="(1270,125)" name="Tunnel">
-      <a name="label" val="DataA" />
-      <a name="width" val="32" />
-      <a name="facing" val="east" />
-      <a name="labelfont" val="SansSerif plain 10" />
-    </comp>
-    <wire from="(1270,125)" to="(1330,125)" />
-    <comp lib="0" loc="(1270,145)" name="Tunnel">
-      <a name="label" val="DataB" />
-      <a name="width" val="32" />
-      <a name="facing" val="east" />
-      <a name="labelfont" val="SansSerif plain 10" />
-    </comp>
-    <wire from="(1270,145)" to="(1330,145)" />
-    <comp lib="0" loc="(1270,165)" name="Tunnel">
-      <a name="label" val="BrUn" />
-      <a name="width" val="1" />
-      <a name="facing" val="east" />
-      <a name="labelfont" val="SansSerif plain 10" />
-    </comp>
-    <wire from="(1270,165)" to="(1330,165)" />
-    <wire from="(1550,125)" to="(1610,125)" />
-    <comp lib="0" loc="(1610,125)" name="Tunnel">
-      <a name="label" val="BrEq" />
-      <a name="width" val="1" />
-      <a name="facing" val="west" />
-      <a name="labelfont" val="SansSerif plain 10" />
-    </comp>
-    <wire from="(1550,145)" to="(1610,145)" />
-    <comp lib="0" loc="(1610,145)" name="Tunnel">
-      <a name="label" val="BrLT" />
-      <a name="width" val="1" />
-      <a name="facing" val="west" />
-      <a name="labelfont" val="SansSerif plain 10" />
-    </comp>
-    <comp lib="9" loc="(1180,225)" name="Text">
-      <a name="text" val="ALU A = rs1 / PC;  B = rs2 / imm" />
-      <a name="font" val="SansSerif bold 13" />
-      <a name="halign" val="left" />
-    </comp>
-    <comp lib="2" loc="(1280,275)" name="Multiplexer">
+    <comp name="Register_File" loc="(1550,440)" />
+    <comp name="Immediate_Generator" loc="(1550,740)" />
+    <comp name="Branch_Comparator" loc="(1950,210)" />
+    <comp name="Multiplexer" loc="(1990,440)" lib="2">
       <a name="width" val="32" />
       <a name="select" val="1" />
     </comp>
-    <comp lib="0" loc="(1190,265)" name="Tunnel">
-      <a name="label" val="DataA" />
-      <a name="width" val="32" />
-      <a name="facing" val="east" />
-      <a name="labelfont" val="SansSerif plain 10" />
-    </comp>
-    <wire from="(1190,265)" to="(1250,265)" />
-    <comp lib="0" loc="(1190,285)" name="Tunnel">
-      <a name="label" val="PC_BUS" />
-      <a name="width" val="32" />
-      <a name="facing" val="east" />
-      <a name="labelfont" val="SansSerif plain 10" />
-    </comp>
-    <wire from="(1190,285)" to="(1250,285)" />
-    <comp lib="0" loc="(1260,325)" name="Tunnel">
-      <a name="label" val="Asel" />
-      <a name="width" val="1" />
-      <a name="facing" val="north" />
-      <a name="labelfont" val="SansSerif plain 11" />
-    </comp>
-    <wire from="(1260,295)" to="(1260,325)" />
-    <wire from="(1280,275)" to="(1340,275)" />
-    <comp lib="0" loc="(1340,275)" name="Tunnel">
-      <a name="label" val="ALU_A" />
-      <a name="width" val="32" />
-      <a name="facing" val="west" />
-      <a name="labelfont" val="SansSerif plain 10" />
-    </comp>
-    <comp lib="2" loc="(1280,415)" name="Multiplexer">
+    <comp name="Multiplexer" loc="(1990,540)" lib="2">
       <a name="width" val="32" />
       <a name="select" val="1" />
     </comp>
-    <comp lib="0" loc="(1190,405)" name="Tunnel">
-      <a name="label" val="DataB" />
+    <comp name="ALU_32" loc="(2340,470)" />
+    <comp name="Data_Memory" loc="(2760,470)" />
+    <comp name="Multiplexer" loc="(2980,470)" lib="2">
       <a name="width" val="32" />
-      <a name="facing" val="east" />
-      <a name="labelfont" val="SansSerif plain 10" />
+      <a name="select" val="2" />
     </comp>
-    <wire from="(1190,405)" to="(1250,405)" />
-    <comp lib="0" loc="(1190,425)" name="Tunnel">
-      <a name="label" val="IMM" />
-      <a name="width" val="32" />
-      <a name="facing" val="east" />
-      <a name="labelfont" val="SansSerif plain 10" />
-    </comp>
-    <wire from="(1190,425)" to="(1250,425)" />
-    <comp lib="0" loc="(1260,465)" name="Tunnel">
-      <a name="label" val="Bsel" />
-      <a name="width" val="1" />
-      <a name="facing" val="north" />
-      <a name="labelfont" val="SansSerif plain 11" />
-    </comp>
-    <wire from="(1260,435)" to="(1260,465)" />
-    <wire from="(1280,415)" to="(1340,415)" />
-    <comp lib="0" loc="(1340,415)" name="Tunnel">
-      <a name="label" val="ALU_B" />
-      <a name="width" val="32" />
-      <a name="facing" val="west" />
-      <a name="labelfont" val="SansSerif plain 10" />
-    </comp>
-    <comp loc="(1690,335)" name="ALU_32" />
-    <comp lib="0" loc="(1410,335)" name="Tunnel">
-      <a name="label" val="ALU_A" />
-      <a name="width" val="32" />
-      <a name="facing" val="east" />
-      <a name="labelfont" val="SansSerif plain 10" />
-    </comp>
-    <wire from="(1410,335)" to="(1470,335)" />
-    <comp lib="0" loc="(1410,355)" name="Tunnel">
-      <a name="label" val="ALU_B" />
-      <a name="width" val="32" />
-      <a name="facing" val="east" />
-      <a name="labelfont" val="SansSerif plain 10" />
-    </comp>
-    <wire from="(1410,355)" to="(1470,355)" />
-    <comp lib="0" loc="(1410,375)" name="Tunnel">
-      <a name="label" val="ALUSel" />
-      <a name="width" val="4" />
-      <a name="facing" val="east" />
-      <a name="labelfont" val="SansSerif plain 10" />
-    </comp>
-    <wire from="(1410,375)" to="(1470,375)" />
-    <wire from="(1690,335)" to="(1750,335)" />
-    <comp lib="0" loc="(1750,335)" name="Tunnel">
-      <a name="label" val="ALU_BUS" />
-      <a name="width" val="32" />
-      <a name="facing" val="west" />
-      <a name="labelfont" val="SansSerif plain 10" />
-    </comp>
-    <comp loc="(1690,545)" name="Data_Memory" />
-    <comp lib="0" loc="(1410,545)" name="Tunnel">
-      <a name="label" val="ALU_BUS" />
-      <a name="width" val="32" />
-      <a name="facing" val="east" />
-      <a name="labelfont" val="SansSerif plain 10" />
-    </comp>
-    <wire from="(1410,545)" to="(1470,545)" />
-    <comp lib="0" loc="(1410,565)" name="Tunnel">
-      <a name="label" val="FUNC3" />
-      <a name="width" val="3" />
-      <a name="facing" val="east" />
-      <a name="labelfont" val="SansSerif plain 10" />
-    </comp>
-    <wire from="(1410,565)" to="(1470,565)" />
-    <comp lib="0" loc="(1410,585)" name="Tunnel">
-      <a name="label" val="MemWriteSafe" />
-      <a name="width" val="1" />
-      <a name="facing" val="east" />
-      <a name="labelfont" val="SansSerif plain 10" />
-    </comp>
-    <wire from="(1410,585)" to="(1470,585)" />
-    <comp lib="0" loc="(1410,605)" name="Tunnel">
-      <a name="label" val="CLK" />
-      <a name="width" val="1" />
-      <a name="facing" val="east" />
-      <a name="labelfont" val="SansSerif plain 10" />
-    </comp>
-    <wire from="(1410,605)" to="(1470,605)" />
-    <comp lib="0" loc="(1410,625)" name="Tunnel">
-      <a name="label" val="DataB" />
-      <a name="width" val="32" />
-      <a name="facing" val="east" />
-      <a name="labelfont" val="SansSerif plain 10" />
-    </comp>
-    <wire from="(1410,625)" to="(1470,625)" />
-    <wire from="(1690,545)" to="(1750,545)" />
-    <comp lib="0" loc="(1750,545)" name="Tunnel">
-      <a name="label" val="MEM" />
-      <a name="width" val="32" />
-      <a name="facing" val="west" />
-      <a name="labelfont" val="SansSerif plain 10" />
-    </comp>
-    <comp lib="9" loc="(1180,705)" name="Text">
-      <a name="text" val="Write-back mux (MEM / ALU / PC+4)" />
-      <a name="font" val="SansSerif bold 13" />
-      <a name="halign" val="left" />
-    </comp>
-    <comp lib="0" loc="(1170,900)" name="Constant">
+    <comp name="Constant" loc="(2860,520)" lib="0">
       <a name="width" val="32" />
       <a name="value" val="0x0" />
     </comp>
-    <wire from="(1170,900)" to="(1230,900)" />
-    <comp lib="0" loc="(1230,900)" name="Tunnel">
-      <a name="label" val="ZeroWB" />
-      <a name="width" val="32" />
-      <a name="facing" val="west" />
-      <a name="labelfont" val="SansSerif plain 10" />
+    <comp name="Control_Unit" loc="(1550,1020)" />
+    <comp name="Clock" loc="(150,650)" lib="0">
+      <a name="appearance" val="classic" />
+      <a name="label" val="SystemClk" />
     </comp>
-    <comp lib="2" loc="(1570,790)" name="Multiplexer">
-      <a name="select" val="2" />
-      <a name="width" val="32" />
-    </comp>
-    <comp lib="0" loc="(1360,730)" name="Tunnel">
-      <a name="label" val="MEM" />
-      <a name="width" val="32" />
-      <a name="facing" val="east" />
-      <a name="labelfont" val="SansSerif plain 11" />
-    </comp>
-    <wire from="(1360,730)" to="(1510,730)" />
-    <wire from="(1510,730)" to="(1510,770)" />
-    <wire from="(1510,770)" to="(1530,770)" />
-    <comp lib="0" loc="(1360,760)" name="Tunnel">
-      <a name="label" val="ALU_BUS" />
-      <a name="width" val="32" />
-      <a name="facing" val="east" />
-      <a name="labelfont" val="SansSerif plain 11" />
-    </comp>
-    <wire from="(1360,760)" to="(1490,760)" />
-    <wire from="(1490,760)" to="(1490,780)" />
-    <wire from="(1490,780)" to="(1530,780)" />
-    <comp lib="0" loc="(1360,790)" name="Tunnel">
-      <a name="label" val="PC4" />
-      <a name="width" val="32" />
-      <a name="facing" val="east" />
-      <a name="labelfont" val="SansSerif plain 11" />
-    </comp>
-    <wire from="(1360,790)" to="(1490,790)" />
-    <wire from="(1490,790)" to="(1530,790)" />
-    <comp lib="0" loc="(1360,820)" name="Tunnel">
-      <a name="label" val="ZeroWB" />
-      <a name="width" val="32" />
-      <a name="facing" val="east" />
-      <a name="labelfont" val="SansSerif plain 11" />
-    </comp>
-    <wire from="(1360,820)" to="(1510,820)" />
-    <wire from="(1510,820)" to="(1510,800)" />
-    <wire from="(1510,800)" to="(1530,800)" />
-    <comp lib="0" loc="(1550,860)" name="Tunnel">
-      <a name="label" val="WBSel" />
-      <a name="width" val="2" />
-      <a name="facing" val="north" />
-      <a name="labelfont" val="SansSerif plain 12" />
-    </comp>
-    <wire from="(1550,810)" to="(1550,860)" />
-    <comp lib="0" loc="(1630,790)" name="Tunnel">
-      <a name="label" val="WB_BUS" />
-      <a name="width" val="32" />
-      <a name="facing" val="west" />
-      <a name="labelfont" val="SansSerif plain 12" />
-    </comp>
-    <wire from="(1570,790)" to="(1630,790)" />
-    <comp lib="9" loc="(60,700)" name="Text">
-      <a name="text" val="CONTROL UNIT" />
-      <a name="font" val="SansSerif bold 15" />
-      <a name="halign" val="left" />
-    </comp>
-    <comp loc="(430,745)" name="Control_Unit" />
-    <comp lib="0" loc="(150,745)" name="Tunnel">
-      <a name="label" val="INST" />
-      <a name="width" val="32" />
-      <a name="facing" val="east" />
-      <a name="labelfont" val="SansSerif plain 10" />
-    </comp>
-    <wire from="(150,745)" to="(210,745)" />
-    <comp lib="0" loc="(150,765)" name="Tunnel">
-      <a name="label" val="BrEq" />
-      <a name="width" val="1" />
-      <a name="facing" val="east" />
-      <a name="labelfont" val="SansSerif plain 10" />
-    </comp>
-    <wire from="(150,765)" to="(210,765)" />
-    <comp lib="0" loc="(150,785)" name="Tunnel">
-      <a name="label" val="BrLT" />
-      <a name="width" val="1" />
-      <a name="facing" val="east" />
-      <a name="labelfont" val="SansSerif plain 10" />
-    </comp>
-    <wire from="(150,785)" to="(210,785)" />
-    <wire from="(430,745)" to="(490,745)" />
-    <comp lib="0" loc="(490,745)" name="Tunnel">
-      <a name="label" val="PCSel" />
-      <a name="width" val="1" />
-      <a name="facing" val="west" />
-      <a name="labelfont" val="SansSerif plain 10" />
-    </comp>
-    <wire from="(430,765)" to="(490,765)" />
-    <comp lib="0" loc="(490,765)" name="Tunnel">
-      <a name="label" val="ImmSel" />
-      <a name="width" val="3" />
-      <a name="facing" val="west" />
-      <a name="labelfont" val="SansSerif plain 10" />
-    </comp>
-    <wire from="(430,785)" to="(490,785)" />
-    <comp lib="0" loc="(490,785)" name="Tunnel">
-      <a name="label" val="RegWEn" />
-      <a name="width" val="1" />
-      <a name="facing" val="west" />
-      <a name="labelfont" val="SansSerif plain 10" />
-    </comp>
-    <wire from="(430,805)" to="(490,805)" />
-    <comp lib="0" loc="(490,805)" name="Tunnel">
-      <a name="label" val="BrUn" />
-      <a name="width" val="1" />
-      <a name="facing" val="west" />
-      <a name="labelfont" val="SansSerif plain 10" />
-    </comp>
-    <wire from="(430,825)" to="(490,825)" />
-    <comp lib="0" loc="(490,825)" name="Tunnel">
-      <a name="label" val="Asel" />
-      <a name="width" val="1" />
-      <a name="facing" val="west" />
-      <a name="labelfont" val="SansSerif plain 10" />
-    </comp>
-    <wire from="(430,845)" to="(490,845)" />
-    <comp lib="0" loc="(490,845)" name="Tunnel">
-      <a name="label" val="Bsel" />
-      <a name="width" val="1" />
-      <a name="facing" val="west" />
-      <a name="labelfont" val="SansSerif plain 10" />
-    </comp>
-    <wire from="(430,865)" to="(490,865)" />
-    <comp lib="0" loc="(490,865)" name="Tunnel">
-      <a name="label" val="ALUSel" />
-      <a name="width" val="4" />
-      <a name="facing" val="west" />
-      <a name="labelfont" val="SansSerif plain 10" />
-    </comp>
-    <wire from="(430,885)" to="(490,885)" />
-    <comp lib="0" loc="(490,885)" name="Tunnel">
-      <a name="label" val="MemRw" />
-      <a name="width" val="1" />
-      <a name="facing" val="west" />
-      <a name="labelfont" val="SansSerif plain 10" />
-    </comp>
-    <wire from="(430,905)" to="(490,905)" />
-    <comp lib="0" loc="(490,905)" name="Tunnel">
-      <a name="label" val="WBSel" />
-      <a name="width" val="2" />
-      <a name="facing" val="west" />
-      <a name="labelfont" val="SansSerif plain 10" />
-    </comp>
-    <comp lib="1" loc="(710,590)" name="NOT Gate" />
-    <comp lib="0" loc="(620,590)" name="Tunnel">
+    <comp name="Pin" loc="(150,700)" lib="0">
+      <a name="appearance" val="classic" />
       <a name="label" val="Reset" />
       <a name="width" val="1" />
-      <a name="facing" val="east" />
-      <a name="labelfont" val="SansSerif plain 10" />
+      <a name="radix" val="2" />
     </comp>
-    <wire from="(620,590)" to="(680,590)" />
-    <wire from="(710,590)" to="(770,590)" />
-    <comp lib="0" loc="(770,590)" name="Tunnel">
-      <a name="label" val="Run" />
-      <a name="width" val="1" />
-      <a name="facing" val="west" />
-      <a name="labelfont" val="SansSerif plain 10" />
-    </comp>
-    <comp lib="1" loc="(980,590)" name="AND Gate">
-      <a name="width" val="1" />
-    </comp>
-    <comp lib="0" loc="(870,570)" name="Tunnel">
-      <a name="label" val="MemRw" />
-      <a name="width" val="1" />
-      <a name="facing" val="east" />
-      <a name="labelfont" val="SansSerif plain 10" />
-    </comp>
-    <wire from="(870,570)" to="(930,570)" />
-    <comp lib="0" loc="(870,610)" name="Tunnel">
-      <a name="label" val="Run" />
-      <a name="width" val="1" />
-      <a name="facing" val="east" />
-      <a name="labelfont" val="SansSerif plain 10" />
-    </comp>
-    <wire from="(870,610)" to="(930,610)" />
-    <wire from="(980,590)" to="(1040,590)" />
-    <comp lib="0" loc="(1040,590)" name="Tunnel">
-      <a name="label" val="MemWriteSafe" />
-      <a name="width" val="1" />
-      <a name="facing" val="west" />
-      <a name="labelfont" val="SansSerif plain 10" />
-    </comp>
-    <comp lib="9" loc="(620,700)" name="Text">
-      <a name="text" val="LIVE PROCESSOR SIGNALS" />
-      <a name="font" val="SansSerif bold 15" />
-      <a name="halign" val="left" />
-    </comp>
-    <comp lib="0" loc="(710,750)" name="Tunnel">
-      <a name="label" val="PC_BUS" />
-      <a name="width" val="32" />
-      <a name="facing" val="east" />
-      <a name="labelfont" val="SansSerif plain 12" />
-    </comp>
-    <wire from="(710,750)" to="(850,750)" />
-    <comp lib="0" loc="(850,750)" name="Pin">
+    <comp name="NOT Gate" loc="(2370,980)" lib="1" />
+    <comp name="AND Gate" loc="(2540,960)" lib="1" />
+    <comp name="Pin" loc="(700,270)" lib="0">
       <a name="appearance" val="classic" />
       <a name="label" val="PC" />
       <a name="width" val="32" />
@@ -796,14 +174,7 @@
       <a name="type" val="output" />
       <a name="facing" val="west" />
     </comp>
-    <comp lib="0" loc="(710,805)" name="Tunnel">
-      <a name="label" val="INST" />
-      <a name="width" val="32" />
-      <a name="facing" val="east" />
-      <a name="labelfont" val="SansSerif plain 12" />
-    </comp>
-    <wire from="(710,805)" to="(850,805)" />
-    <comp lib="0" loc="(850,805)" name="Pin">
+    <comp name="Pin" loc="(1070,320)" lib="0">
       <a name="appearance" val="classic" />
       <a name="label" val="Instruction" />
       <a name="width" val="32" />
@@ -811,14 +182,7 @@
       <a name="type" val="output" />
       <a name="facing" val="west" />
     </comp>
-    <comp lib="0" loc="(710,860)" name="Tunnel">
-      <a name="label" val="ALU_BUS" />
-      <a name="width" val="32" />
-      <a name="facing" val="east" />
-      <a name="labelfont" val="SansSerif plain 12" />
-    </comp>
-    <wire from="(710,860)" to="(850,860)" />
-    <comp lib="0" loc="(850,860)" name="Pin">
+    <comp name="Pin" loc="(2490,370)" lib="0">
       <a name="appearance" val="classic" />
       <a name="label" val="ALU_Result" />
       <a name="width" val="32" />
@@ -826,14 +190,7 @@
       <a name="type" val="output" />
       <a name="facing" val="west" />
     </comp>
-    <comp lib="0" loc="(710,915)" name="Tunnel">
-      <a name="label" val="WB_BUS" />
-      <a name="width" val="32" />
-      <a name="facing" val="east" />
-      <a name="labelfont" val="SansSerif plain 12" />
-    </comp>
-    <wire from="(710,915)" to="(850,915)" />
-    <comp lib="0" loc="(850,915)" name="Pin">
+    <comp name="Pin" loc="(3160,470)" lib="0">
       <a name="appearance" val="classic" />
       <a name="label" val="WriteBack" />
       <a name="width" val="32" />
@@ -841,8 +198,271 @@
       <a name="type" val="output" />
       <a name="facing" val="west" />
     </comp>
-    <comp lib="9" loc="(620,980)" name="Text">
-      <a name="text" val="Reset clears PC and registers; RAM retains data. Simulate &gt; Reset Simulation clears RAM." />
+    <wire from="(160,360)" to="(210,360)" />
+    <wire from="(210,360)" to="(210,340)" />
+    <wire from="(210,340)" to="(260,340)" />
+    <wire from="(230,410)" to="(240,410)" />
+    <wire from="(240,410)" to="(240,380)" />
+    <wire from="(240,380)" to="(260,380)" />
+    <wire from="(310,360)" to="(380,360)" />
+    <wire from="(600,360)" to="(660,360)" />
+    <wire from="(660,360)" to="(730,360)" />
+    <wire from="(660,360)" to="(660,300)" />
+    <wire from="(660,300)" to="(660,270)" />
+    <wire from="(660,270)" to="(700,270)" />
+    <wire from="(660,300)" to="(1900,300)" />
+    <wire from="(1900,300)" to="(1900,450)" />
+    <wire from="(1900,450)" to="(1960,450)" />
+    <wire from="(600,380)" to="(630,380)" />
+    <wire from="(630,380)" to="(630,150)" />
+    <wire from="(630,150)" to="(90,150)" />
+    <wire from="(90,150)" to="(90,350)" />
+    <wire from="(90,350)" to="(130,350)" />
+    <wire from="(630,150)" to="(2880,150)" />
+    <wire from="(2880,150)" to="(2880,470)" />
+    <wire from="(2880,470)" to="(2940,470)" />
+    <wire from="(2980,470)" to="(3060,470)" />
+    <wire from="(3060,470)" to="(3160,470)" />
+    <wire from="(3060,470)" to="(3060,90)" />
+    <wire from="(3060,90)" to="(1260,90)" />
+    <wire from="(1260,90)" to="(1260,500)" />
+    <wire from="(1260,500)" to="(1330,500)" />
+    <wire from="(2340,470)" to="(2410,470)" />
+    <wire from="(2410,470)" to="(2440,470)" />
+    <wire from="(2440,470)" to="(2540,470)" />
+    <wire from="(2410,470)" to="(2410,370)" />
+    <wire from="(2410,370)" to="(2410,120)" />
+    <wire from="(2410,120)" to="(60,120)" />
+    <wire from="(60,120)" to="(60,370)" />
+    <wire from="(60,370)" to="(130,370)" />
+    <wire from="(2410,370)" to="(2490,370)" />
+    <wire from="(2440,470)" to="(2440,410)" />
+    <wire from="(2440,410)" to="(2920,410)" />
+    <wire from="(2920,410)" to="(2920,460)" />
+    <wire from="(2920,460)" to="(2940,460)" />
+    <wire from="(950,360)" to="(1010,360)" />
+    <wire from="(1010,360)" to="(1040,360)" />
+    <wire from="(1040,360)" to="(1040,400)" />
+    <wire from="(1040,400)" to="(1080,400)" />
+    <wire from="(1010,360)" to="(1010,320)" />
+    <wire from="(1010,320)" to="(1070,320)" />
+    <wire from="(1040,400)" to="(1040,740)" />
+    <wire from="(1040,740)" to="(1040,1020)" />
+    <wire from="(1040,1020)" to="(1330,1020)" />
+    <wire from="(1040,740)" to="(1330,740)" />
+    <wire from="(1100,360)" to="(1140,360)" />
+    <wire from="(1140,360)" to="(1140,440)" />
+    <wire from="(1140,440)" to="(1330,440)" />
+    <wire from="(1100,370)" to="(1160,370)" />
+    <wire from="(1160,370)" to="(1160,460)" />
+    <wire from="(1160,460)" to="(1330,460)" />
+    <wire from="(1100,380)" to="(1180,380)" />
+    <wire from="(1180,380)" to="(1180,480)" />
+    <wire from="(1180,480)" to="(1330,480)" />
+    <wire from="(1100,390)" to="(1200,390)" />
+    <wire from="(1200,390)" to="(1200,840)" />
+    <wire from="(1200,840)" to="(2500,840)" />
+    <wire from="(2500,840)" to="(2500,490)" />
+    <wire from="(2500,490)" to="(2540,490)" />
+    <wire from="(1550,440)" to="(1630,440)" />
+    <wire from="(1630,440)" to="(1660,440)" />
+    <wire from="(1660,440)" to="(1660,430)" />
+    <wire from="(1660,430)" to="(1960,430)" />
+    <wire from="(1630,440)" to="(1630,210)" />
+    <wire from="(1630,210)" to="(1730,210)" />
+    <wire from="(1550,460)" to="(1640,460)" />
+    <wire from="(1640,460)" to="(1700,460)" />
+    <wire from="(1700,460)" to="(1700,530)" />
+    <wire from="(1700,530)" to="(1960,530)" />
+    <wire from="(1640,460)" to="(1640,230)" />
+    <wire from="(1640,230)" to="(1730,230)" />
+    <wire from="(1700,530)" to="(1700,810)" />
+    <wire from="(1700,810)" to="(2480,810)" />
+    <wire from="(2480,810)" to="(2480,550)" />
+    <wire from="(2480,550)" to="(2540,550)" />
+    <wire from="(1550,740)" to="(1900,740)" />
+    <wire from="(1900,740)" to="(1900,550)" />
+    <wire from="(1900,550)" to="(1960,550)" />
+    <wire from="(1990,440)" to="(2040,440)" />
+    <wire from="(2040,440)" to="(2040,470)" />
+    <wire from="(2040,470)" to="(2120,470)" />
+    <wire from="(1990,540)" to="(2060,540)" />
+    <wire from="(2060,540)" to="(2060,490)" />
+    <wire from="(2060,490)" to="(2120,490)" />
+    <wire from="(2760,470)" to="(2820,470)" />
+    <wire from="(2820,470)" to="(2820,450)" />
+    <wire from="(2820,450)" to="(2940,450)" />
+    <wire from="(2860,520)" to="(2900,520)" />
+    <wire from="(2900,520)" to="(2900,480)" />
+    <wire from="(2900,480)" to="(2940,480)" />
+    <wire from="(1550,1020)" to="(1580,1020)" />
+    <wire from="(1580,1020)" to="(1580,1270)" />
+    <wire from="(1580,1270)" to="(20,1270)" />
+    <wire from="(20,1270)" to="(20,430)" />
+    <wire from="(20,430)" to="(140,430)" />
+    <wire from="(140,430)" to="(140,380)" />
+    <wire from="(1550,1040)" to="(1600,1040)" />
+    <wire from="(1600,1040)" to="(1600,870)" />
+    <wire from="(1600,870)" to="(1280,870)" />
+    <wire from="(1280,870)" to="(1280,760)" />
+    <wire from="(1280,760)" to="(1330,760)" />
+    <wire from="(1550,1060)" to="(1610,1060)" />
+    <wire from="(1610,1060)" to="(1610,900)" />
+    <wire from="(1610,900)" to="(1250,900)" />
+    <wire from="(1250,900)" to="(1250,520)" />
+    <wire from="(1250,520)" to="(1330,520)" />
+    <wire from="(1550,1080)" to="(1620,1080)" />
+    <wire from="(1620,1080)" to="(1620,250)" />
+    <wire from="(1620,250)" to="(1730,250)" />
+    <wire from="(1550,1100)" to="(1650,1100)" />
+    <wire from="(1650,1100)" to="(1650,480)" />
+    <wire from="(1650,480)" to="(1970,480)" />
+    <wire from="(1970,480)" to="(1970,460)" />
+    <wire from="(1550,1120)" to="(1670,1120)" />
+    <wire from="(1670,1120)" to="(1670,590)" />
+    <wire from="(1670,590)" to="(1970,590)" />
+    <wire from="(1970,590)" to="(1970,560)" />
+    <wire from="(1550,1140)" to="(2080,1140)" />
+    <wire from="(2080,1140)" to="(2080,510)" />
+    <wire from="(2080,510)" to="(2120,510)" />
+    <wire from="(1550,1160)" to="(2440,1160)" />
+    <wire from="(2440,1160)" to="(2440,940)" />
+    <wire from="(2440,940)" to="(2490,940)" />
+    <wire from="(1550,1180)" to="(2960,1180)" />
+    <wire from="(2960,1180)" to="(2960,490)" />
+    <wire from="(1950,210)" to="(2000,210)" />
+    <wire from="(2000,210)" to="(2000,990)" />
+    <wire from="(2000,990)" to="(1300,990)" />
+    <wire from="(1300,990)" to="(1300,1040)" />
+    <wire from="(1300,1040)" to="(1330,1040)" />
+    <wire from="(1950,230)" to="(2020,230)" />
+    <wire from="(2020,230)" to="(2020,970)" />
+    <wire from="(2020,970)" to="(1290,970)" />
+    <wire from="(1290,970)" to="(1290,1060)" />
+    <wire from="(1290,1060)" to="(1330,1060)" />
+    <wire from="(150,650)" to="(330,650)" />
+    <wire from="(330,650)" to="(330,400)" />
+    <wire from="(330,400)" to="(380,400)" />
+    <wire from="(330,650)" to="(330,880)" />
+    <wire from="(330,880)" to="(1220,880)" />
+    <wire from="(1220,880)" to="(2520,880)" />
+    <wire from="(2520,880)" to="(2520,530)" />
+    <wire from="(2520,530)" to="(2540,530)" />
+    <wire from="(1220,880)" to="(1220,540)" />
+    <wire from="(1220,540)" to="(1330,540)" />
+    <wire from="(150,700)" to="(350,700)" />
+    <wire from="(350,700)" to="(350,380)" />
+    <wire from="(350,380)" to="(380,380)" />
+    <wire from="(350,700)" to="(350,910)" />
+    <wire from="(350,910)" to="(1240,910)" />
+    <wire from="(1240,910)" to="(2320,910)" />
+    <wire from="(2320,910)" to="(2320,980)" />
+    <wire from="(2320,980)" to="(2340,980)" />
+    <wire from="(1240,910)" to="(1240,560)" />
+    <wire from="(1240,560)" to="(1330,560)" />
+    <wire from="(2370,980)" to="(2490,980)" />
+    <wire from="(2540,960)" to="(2580,960)" />
+    <wire from="(2580,960)" to="(2580,650)" />
+    <wire from="(2580,650)" to="(2460,650)" />
+    <wire from="(2460,650)" to="(2460,510)" />
+    <wire from="(2460,510)" to="(2540,510)" />
+    <comp name="Text" loc="(60,35)" lib="9">
+      <a name="text" val="RV32I SINGLE-CYCLE PROCESSOR | WIRED DATAPATH" />
+      <a name="font" val="SansSerif bold 24" />
+      <a name="halign" val="left" />
+    </comp>
+    <comp name="Text" loc="(375,310)" lib="9">
+      <a name="text" val="INSTRUCTION FETCH" />
+      <a name="font" val="SansSerif bold 15" />
+      <a name="halign" val="left" />
+    </comp>
+    <comp name="Text" loc="(1320,390)" lib="9">
+      <a name="text" val="DECODE / REGISTER FILE" />
+      <a name="font" val="SansSerif bold 15" />
+      <a name="halign" val="left" />
+    </comp>
+    <comp name="Text" loc="(1720,180)" lib="9">
+      <a name="text" val="BRANCH COMPARISON" />
+      <a name="font" val="SansSerif bold 15" />
+      <a name="halign" val="left" />
+    </comp>
+    <comp name="Text" loc="(2110,435)" lib="9">
+      <a name="text" val="EXECUTE" />
+      <a name="font" val="SansSerif bold 15" />
+      <a name="halign" val="left" />
+    </comp>
+    <comp name="Text" loc="(2530,435)" lib="9">
+      <a name="text" val="DATA MEMORY" />
+      <a name="font" val="SansSerif bold 15" />
+      <a name="halign" val="left" />
+    </comp>
+    <comp name="Text" loc="(2890,395)" lib="9">
+      <a name="text" val="WRITE-BACK" />
+      <a name="font" val="SansSerif bold 15" />
+      <a name="halign" val="left" />
+    </comp>
+    <comp name="Text" loc="(1320,710)" lib="9">
+      <a name="text" val="IMMEDIATE GENERATOR" />
+      <a name="font" val="SansSerif bold 15" />
+      <a name="halign" val="left" />
+    </comp>
+    <comp name="Text" loc="(1320,950)" lib="9">
+      <a name="text" val="CONTROL UNIT" />
+      <a name="font" val="SansSerif bold 15" />
+      <a name="halign" val="left" />
+    </comp>
+    <comp name="Text" loc="(60,595)" lib="9">
+      <a name="text" val="CLOCK / RESET" />
+      <a name="font" val="SansSerif bold 15" />
+      <a name="halign" val="left" />
+    </comp>
+    <comp name="Text" loc="(2480,1030)" lib="9">
+      <a name="text" val="Memory write = MemRw AND NOT Reset" />
+      <a name="font" val="SansSerif plain 12" />
+      <a name="halign" val="left" />
+    </comp>
+    <comp name="Text" loc="(2230,1340)" lib="9">
+      <a name="text" val="Reset clears PC and registers; RAM writes are disabled during reset." />
+      <a name="font" val="SansSerif plain 13" />
+      <a name="halign" val="left" />
+    </comp>
+    <comp name="Text" loc="(1340,78)" lib="9">
+      <a name="text" val="Write-back bus" />
+      <a name="font" val="SansSerif plain 12" />
+      <a name="halign" val="left" />
+    </comp>
+    <comp name="Text" loc="(700,113)" lib="9">
+      <a name="text" val="ALU branch/jump target" />
+      <a name="font" val="SansSerif plain 12" />
+      <a name="halign" val="left" />
+    </comp>
+    <comp name="Text" loc="(700,143)" lib="9">
+      <a name="text" val="PC + 4" />
+      <a name="font" val="SansSerif plain 12" />
+      <a name="halign" val="left" />
+    </comp>
+    <comp name="Text" loc="(215,310)" lib="9">
+      <a name="text" val="Next PC (bit 0 cleared)" />
+      <a name="font" val="SansSerif plain 12" />
+      <a name="halign" val="left" />
+    </comp>
+    <comp name="Text" loc="(1750,410)" lib="9">
+      <a name="text" val="A select" />
+      <a name="font" val="SansSerif plain 12" />
+      <a name="halign" val="left" />
+    </comp>
+    <comp name="Text" loc="(1760,515)" lib="9">
+      <a name="text" val="B select" />
+      <a name="font" val="SansSerif plain 12" />
+      <a name="halign" val="left" />
+    </comp>
+    <comp name="Text" loc="(2100,800)" lib="9">
+      <a name="text" val="Store data (rs2)" />
+      <a name="font" val="SansSerif plain 12" />
+      <a name="halign" val="left" />
+    </comp>
+    <comp name="Text" loc="(2100,830)" lib="9">
+      <a name="text" val="funct3" />
       <a name="font" val="SansSerif plain 12" />
       <a name="halign" val="left" />
     </comp>

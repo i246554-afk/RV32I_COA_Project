@@ -2,7 +2,7 @@
 
 ## Open and navigate
 1. Open `logisim/RV32I_Processor_main_AHMED_JAVED_24I_6554.circ` with Logisim-evolution 5.0.0.
-2. Select `main` in the left project tree. The diagram groups instruction fetch, decode, execute, data memory and write-back. Matching tunnel labels connect the same electrical net without long crossing wires.
+2. Select `main` in the left project tree. The diagram groups instruction fetch, decode, execute, data memory and write-back. All main-circuit nets are physical wires, including the control signals and the PC/write-back feedback. A dot at a crossing indicates an electrical junction; crossing wires without a dot are separate. Internal subcircuits still use labeled tunnels where useful.
 3. Select `Register_File` to inspect the write-bank decoder, four banks and independent read muxes. Open any `Register_Bank_*` circuit to inspect eight clearly spaced register slots and the local write decoder.
 4. Select `Adder_32bit` to inspect the four eight-bit sections; open `Adder_8bit` to follow eight full adders. `Data_Memory`, `Instruction_Memory`, and `Memory_Access_Check` expose address guards; the respective memory cores retain the original working memory logic.
 
@@ -22,7 +22,7 @@ The original 32-bit adder produced a wrong result on some additional bit pattern
 1. Select main; use Simulate > Reset Simulation.
 2. Assert RESET and keep it asserted for a clock cycle; release it. Reset clears PC/registers and suppresses RAM writes; use a fresh simulation for zeroed RAM.
 3. With the original ROM, PC=00000000, Instruction=00a00093, ALU_Result=0000000a, WriteBack=0000000a.
-4. Advance two half-ticks per instruction using the simulation clock controls, or use the poke tool to toggle CLK low/high if stepping the input manually. Inspect the four live values in the main diagram.
+4. Advance two half-ticks per instruction using the simulation clock controls, or use the poke tool to toggle CLK low/high if stepping the input manually. Inspect the four directly wired live values beside their associated main-datapath buses.
 5. The supplied original program eventually loops at PC=000000cc.
 
 ## Verification
