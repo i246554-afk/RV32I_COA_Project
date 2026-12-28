@@ -1,8 +1,16 @@
 PASS ALU_32: 13 vectors
 PASS Branch_Comparator: 4 vectors
 PASS Immediate_Generator: 6 vectors
-PASS Register file: write x1/x31, ignore x0 and disabled write
-PASS Data memory: word, signed/unsigned byte, signed half, byte-lane store
+PASS Half_Adder: all 4 combinations
+PASS FULL_Adder: all 8 combinations
+PASS Adder_32bit: 130 add/subtract edge/random cases including carry/no-borrow
+PASS ALU_32: 176 deterministic random cases across all 11 operation codes
+PASS Memory_Access_Check: 128 range, size, alignment and direction cases
+PASS Instruction_Memory: six invalid/misaligned fetches return NOP
+PASS Control_Unit: 156 direct legal-decode/branch-flag combinations
+PASS Instruction_ROM: 256 words match programs/isa.hex
+PASS Register file: all 31 writable registers, x0, 1024 independent read-port pairs, disabled write and reset while write enabled
+PASS Data memory: all byte/half lanes, sign and zero extension, partial writes, boundary word, invalid read/store guard
 PASS PC: reset, +4 stepping, redirected target
 Cycle PC       Instruction ALU      WB
   0 00000000 ff000093 fffffff0 fffffff0
