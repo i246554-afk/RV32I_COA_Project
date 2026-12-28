@@ -1,0 +1,52 @@
+100 0000000a # add
+104 fffffffc # sub
+108 00000038 # sll
+10c 00000001 # slt
+110 00000000 # sltu
+114 00000004 # xor
+118 1ffffffe # srl
+11c fffffffe # sra
+120 00000007 # or_
+124 00000003 # and_
+128 fffffffe # addi
+12c 00000070 # slli
+130 00000001 # slti
+134 00000001 # sltiu
+138 fffffff8 # xori
+13c 1ffffffe # srli
+140 fffffffe # srai
+144 0000000b # ori
+148 00000000 # andi
+14c 12345000 # LUI
+150 000010ac # AUIPC uses instruction PC
+154 deadbeef # SW/LW
+158 ffffffef # LB sign extension
+15c 000000ef # LBU zero extension
+160 ffffbeef # LH sign extension
+164 deadaaef # SB preserves other lanes
+168 ffff8001 # SH/LH upper half
+16c 00008001 # LHU
+170 8001aaef # little endian word
+174 00000000 # beq taken flush
+178 00000001 # beq not taken
+020 00000000 # wrong-path store must not commit
+17c 00000000 # bne taken flush
+180 00000001 # bne not taken
+024 00000000 # wrong-path store must not commit
+184 00000000 # blt taken flush
+188 00000001 # blt not taken
+028 00000000 # wrong-path store must not commit
+18c 00000000 # bge taken flush
+190 00000001 # bge not taken
+02c 00000000 # wrong-path store must not commit
+194 00000000 # bltu taken flush
+198 00000001 # bltu not taken
+030 00000000 # wrong-path store must not commit
+19c 00000000 # bgeu taken flush
+1a0 00000001 # bgeu not taken
+034 00000000 # wrong-path store must not commit
+1a4 00000208 # JAL link
+1a8 0000021c # JALR link and target bit 0 clear
+040 00000000 # JAL wrong-path store
+044 00000000 # JALR wrong-path store
+1ac 00000000 # x0 hardwired

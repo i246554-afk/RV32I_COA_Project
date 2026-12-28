@@ -9,7 +9,11 @@ module original_testbench;
     integer errors;
     integer i;
 
+    `ifdef ORIGINAL_PIPELINE
+    rv32i_pipeline dut(
+    `else
     rv32i_processor dut(
+    `endif
         .clk(clk), .reset(reset),
         .pc_out(pc), .instruction_out(instruction),
   .alu_result_out(alu_result)
@@ -42,7 +46,11 @@ module original_testbench;
     endtask
 
     initial begin
+        `ifdef ORIGINAL_PIPELINE
+        $dumpfile("results/original_pipeline.vcd");
+        `else
         $dumpfile("results/original.vcd");
+        `endif
         $dumpvars(0, original_testbench);
         errors = 0;
         clk = 1'b0;
@@ -50,6 +58,7 @@ module original_testbench;
         #12;
         reset = 1'b0;
 
+        `ifndef ORIGINAL_PIPELINE
         // SUB check: x8 = x2 - x1 = 20 - 10 = 10 (x8 is overwritten later)
         #88;
         check_reg(8, 32'h0000000A);
@@ -57,6 +66,9 @@ module original_testbench;
             $display("PASS: SUB x8 = 10");
 
         #912;
+        `else
+        #1500;
+        `endif
 
         for (i = 0; i < 32; i = i + 1)
             $display("x%0d = %h", i, dut.registers.registers[i]);

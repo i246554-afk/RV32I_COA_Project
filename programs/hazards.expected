@@ -1,0 +1,9 @@
+100 0000000e # newest EX/MEM wins over MEM/WB
+104 00000022 # WB-to-ID bypass
+108 00000044 # one load-use stall, both operands
+10c 00000022 # load to store data interlock
+110 00000000 # load-to-branch stall and flush
+048 00000000 # wrong-path store
+114 0000000c # no false rs2 hazard from immediate bits
+118 00000000 # load to x0 never stalls
+11c 00000006 # loop counter
