@@ -127,7 +127,11 @@ These images are plots of sampled VCD values, not GUI screenshots. To regenerate
 
 ### Logisim-evolution 5.0.0 (verified)
 
-Open `logisim/RV32I_Processor_main_AHMED_JAVED_24I_6554.circ` in Logisim-evolution. The main circuit includes the original 52-word ROM. Use **Simulate > Reset Simulation** to clear all state for a fresh run; assert Reset and tick the clock twice, deassert Reset, then tick twice per instruction. PC, Instruction, ALU_Result and WriteBack are shown at bottom left. First instruction: PC=0, Instruction=00a00093, ALU_Result=10, WriteBack=10. End PC=0xCC. The Reset input clears the PC; resetting simulation also clears registers/RAM. The logic-level design is single cycle; bonuses are implemented in Verilog only, as permitted in the bonus instructions.
+Open `logisim/RV32I_Processor_main_AHMED_JAVED_24I_6554.circ` in Logisim-evolution 5.0.0. The main circuit has a reorganized datapath and four grouped live outputs: PC, Instruction, ALU_Result and WriteBack. The original first 52 ROM words are unchanged, with NOP padding to 256 words to match Verilog. Use **Simulate > Reset Simulation** for a fresh simulation; assert Reset, tick the clock twice, deassert Reset, then tick twice per instruction. First instruction: PC=0, Instruction=00a00093, ALU_Result=10, WriteBack=10. End PC=0xCC. Reset clears the PC and all writable registers, blocks memory writes and preserves RAM. Reset Simulation starts a fresh simulation. The logic-level circuit is single cycle; pipelining, forwarding, hazard detection and branch prediction are implemented in Verilog only.
+
+**Rebuilt circuit:** `Register_File` contains four eight-address register banks, explicit bank/row write decoders, and independent read muxes; x0 is hardwired to zero. `Adder_32bit` contains four eight-bit ripple-carry blocks, correcting an error in the original adder that appeared on additional arithmetic vectors. The memory wrappers reject invalid or misaligned accesses. The original working ALU, branch comparator, immediate generator and memory-core logic are retained where possible. See [the Logisim walkthrough](docs/LOGISIM_GUIDE.md) and the native circuit diagrams in [results/logisim_views](results/logisim_views/).
+
+![Rebuilt register-file diagram](results/logisim_views/Register_File.png)
 
 To reproduce the headless circuit-engine checks, run the Verilog tests first to create reference traces. Install Java 21 JDK, obtain the official Logisim-evolution 5.0.0 standalone all.jar, and set its absolute path:
 
@@ -148,7 +152,7 @@ Executed using Icarus Verilog 11.0 and Logisim-evolution 5.0.0. Full logs and ra
 | Units | Forwarding priority, load exclusion, true operand-use stall, x0, invalid stages, predictor saturation, jump prediction |
 | ISA suite | 52 independent expected memory signatures covering all 37 named instructions including both outcomes of all six branches, wrong-path stores, odd JALR target; both pipelines match 119 architectural retirements, all 32 registers and all 4096 RAM bytes |
 | Hazard suite | 9 signatures, exact 3 load-use stalls in both pipelines, no false immediate/x0 hazard, explicit hold/bubble and redirect checks; matches 48 architectural retirements, all 32 registers and 4096 RAM bytes |
-| Logisim | 13 ALU, 4 comparator and 6 immediate vectors; register-file, data-memory and PC sequential checks; original terminal PC reached, plus 119 and 48 extended executed-instruction traces match HDL |
+| Logisim | 130 add/subtract cases; 189 ALU vectors, all half/full-adder truth-table combinations; 4 comparator and 6 immediate vectors; 156 control combinations; 128 memory-guard cases, 6 invalid fetches; 256 ROM words per image; 1,024 register read-address pairs; data-memory and PC checks; original terminal PC reached, plus 119 and 48 extended executed-instruction traces match HDL |
 
 Cycle counts are from first active clock edge through first retirement of the terminal loop's JAL. The single-cycle top retires one instruction per edge; do **not** compare real execution time without actual synthesis and clock-period measurements.
 
@@ -161,9 +165,9 @@ For hazards: 48 + 4 fill/drain + 3 stalls + 2×3 redirects = 61 dynamic cycles. 
 
 ## Scope and limitations
 
-- 32-bit register/PC, 256-word (1 KiB) Verilog instruction ROM, 4 KiB little-endian byte-addressed data memory; Logisim ROM has 1024 words, as in the original.
-- Naturally aligned, in-range data accesses only. Out-of-range/misaligned HDL loads return zero and stores are suppressed; there is no exception/trap subsystem. Out-of-range/unaligned HDL instruction fetch returns NOP. Only valid word-aligned instruction targets are in scope (JALR clears bit 0). The Logisim circuit assumes the valid address range; its memory may alias outside it.
-- Register file and PC reset; RTL RAM starts at zero and persists across processor reset (reset blocks writes). Use a new simulation to clear RAM. No exceptions, interrupts, CSR, M extension, compressed instructions, MMU, or caches.
+- 32-bit register/PC, 256-word (1 KiB) Verilog instruction ROM, 4 KiB little-endian byte-addressed data memory; Logisim original physical ROM has 1024 words, but the rebuilt instruction-memory wrapper exposes only 256 aligned words.
+- Naturally aligned, in-range data accesses only. Out-of-range/misaligned loads return zero and stores are suppressed in both implementations; there is no exception/trap subsystem. Out-of-range/unaligned instruction fetch returns NOP in both implementations. Only valid word-aligned instruction targets are in scope (JALR clears bit 0).
+- Register file and PC reset in both implementations; RAM starts at zero in a fresh simulation and persists across processor reset (reset blocks writes). Use a new simulation to clear RAM. No exceptions, interrupts, CSR, M extension, compressed instructions, MMU, or caches.
 - Harvard-style asynchronous local memory; no wait states. This is RTL/logic simulation, not a physical synthesis timing or FPGA deployment claim. The BHT has no tags, so addresses can alias; static and dynamic use the same direct jump handling.
 - Only simulated legal, course-specified instructions are a correctness guarantee. Untested ModelSim version behavior and instructor's private repository access must be checked locally.
 

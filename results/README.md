@@ -7,3 +7,5 @@
 - load_use_waveform.png and branch_waveform.png: plots generated from hazards.vcd, not drawn from hypothetical expected values.
 
 See the repository README for precise test scope and reproduction commands. Tests are directed, not a formal proof of ISA conformance.
+
+- `logisim_views/`: native circuit diagrams rendered using the Logisim-evolution engine; includes main, register file and four banks, adder sections, ALU and memory wrappers. These are circuit views, not screenshots of a running waveform.
