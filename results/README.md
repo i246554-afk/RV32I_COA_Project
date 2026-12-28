@@ -8,4 +8,4 @@
 
 See the repository README for precise test scope and reproduction commands. Tests are directed, not a formal proof of ISA conformance.
 
-- `logisim_views/`: native circuit diagrams rendered using the Logisim-evolution engine; includes the fully wired main, register file and four banks, adder sections, ALU and memory wrappers. These are circuit views, not screenshots of a running waveform.
+- `logisim_views/`: native circuit diagrams rendered using the Logisim-evolution engine; includes the fully wired main, single-circuit register file, adder sections, ALU and memory wrappers. These are circuit views, not screenshots of a running waveform.

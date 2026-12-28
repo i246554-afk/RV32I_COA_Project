@@ -3,14 +3,13 @@
 ## Open and navigate
 1. Open `logisim/RV32I_Processor_main_AHMED_JAVED_24I_6554.circ` with Logisim-evolution 5.0.0.
 2. Select `main` in the left project tree. The diagram groups instruction fetch, decode, execute, data memory and write-back. All main-circuit nets are physical wires, including the control signals and the PC/write-back feedback. A dot at a crossing indicates an electrical junction; crossing wires without a dot are separate. Internal subcircuits still use labeled tunnels where useful.
-3. Select `Register_File` to inspect the write-bank decoder, four banks and independent read muxes. Open any `Register_Bank_*` circuit to inspect eight clearly spaced register slots and the local write decoder.
+3. Select `Register_File` to view all 32 register addresses together in a single circuit, with the original per-register comparator and AND write logic. The read paths are below the register rows. There are no register-bank subcircuits.
 4. Select `Adder_32bit` to inspect the four eight-bit sections; open `Adder_8bit` to follow eight full adders. `Data_Memory`, `Instruction_Memory`, and `Memory_Access_Check` expose address guards; the respective memory cores retain the original working memory logic.
 
 ## Register file
 - 32 architectural register addresses; x0 is a constant zero, x1–x31 are writable 32-bit registers.
-- Each five-bit address splits into bank = bits [4:3] and row = bits [2:0].
-- Banks: x0–x7, x8–x15, x16–x23, x24–x31.
-- `AddrD` chooses one write bank and one row. When `RegWEn` is high, the rising clock edge writes `DataD` to that register, except x0.
+- For each stored register xN, a 5-bit comparator checks AddrD == N; an AND gate combines equality with RegWEn. When enabled, the rising clock edge writes DataD to that register. x0 never changes.
+- For each read port the low three address bits select one output from each of four 8-to-1 muxes. The high two bits choose the correct output through a 4-to-1 mux; this is only a read-selection tree, not separate register-bank circuits.
 - `AddrA` and `AddrB` independently select the two asynchronous read ports `DataA` and `DataB`.
 - Reset clears the 31 stored registers.
 - To test in the standalone Register_File view: use the poke tool to set Reset=1, then 0, CLK=0, AddrD=5, DataD=0x12345678, RegWEn=1. Set CLK=1, then 0. Set AddrA=5 and AddrB=0; expect DataA=12345678 and DataB=00000000. Set RegWEn=0 before any additional rising edge unless deliberately writing.
