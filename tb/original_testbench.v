@@ -1,6 +1,6 @@
 `timescale 1ns/1ps
 
-module testbench;
+module original_testbench;
     reg clk;
     reg reset;
     wire [31:0] pc;
@@ -42,6 +42,8 @@ module testbench;
     endtask
 
     initial begin
+        $dumpfile("results/original.vcd");
+        $dumpvars(0, original_testbench);
         errors = 0;
         clk = 1'b0;
         reset = 1'b1;
@@ -104,7 +106,7 @@ module testbench;
         if (errors == 0)
             $display("*** ALL TESTS PASSED ***");
         else
-            $display("*** %0d TEST(S) FAILED ***", errors);
+            $fatal(1, "*** %0d TEST(S) FAILED ***", errors);
 
         $finish;
     end

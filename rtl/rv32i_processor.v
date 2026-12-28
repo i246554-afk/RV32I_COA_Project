@@ -1,4 +1,4 @@
-module rv32i_processor(
+module rv32i_processor #(parameter PROGRAM_FILE = "programs/original.hex") (
     input clk,
     input reset,
     output [31:0] pc_out,
@@ -47,12 +47,12 @@ module rv32i_processor(
         .clk(clk), .reset(reset), .next_pc(next_pc), .pc(pc)
     );
 
-    instruction_memory imem(
+    instruction_memory #(.PROGRAM_FILE(PROGRAM_FILE)) imem(
         .address(pc), .instruction(instruction)
     );
 
     register_file registers(
-        .clk(clk), .reg_write(reg_write),
+        .clk(clk), .reset(reset), .reg_write(reg_write && !reset),
         .read_addr1(instruction[19:15]),
         .read_addr2(instruction[24:20]),
         .write_addr(instruction[11:7]),
@@ -75,7 +75,7 @@ module rv32i_processor(
     );
 
     data_memory dmem(
-        .clk(clk), .mem_write(mem_write),
+        .clk(clk), .mem_write(mem_write && !reset),
         .funct3(instruction[14:12]), .address(alu_result),
         .write_data(read_data2), .read_data(memory_data)
     );

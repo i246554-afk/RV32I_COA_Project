@@ -1,15 +1,14 @@
-module instruction_memory(
+// ROM: 256 words (1 KiB), no aliasing beyond its address range.
+module instruction_memory #(parameter PROGRAM_FILE = "programs/original.hex") (
     input [31:0] address,
     output [31:0] instruction
 );
     reg [31:0] memory [0:255];
     integer i;
-
     initial begin
-        for (i = 0; i < 256; i = i + 1)
-            memory[i] = 32'h00000013; // NOP: addi x0, x0, 0
-        $readmemh("program.hex", memory);
+        for (i = 0; i < 256; i = i + 1) memory[i] = 32'h00000013;
+        $readmemh(PROGRAM_FILE, memory);
     end
-
-    assign instruction = memory[address[9:2]];
+    assign instruction = (address < 1024 && address[1:0] == 0)
+                         ? memory[address[9:2]] : 32'h00000013;
 endmodule

@@ -1,47 +1,46 @@
+// 4 KiB little-endian byte-addressable RAM. Asynchronous reads,
+// synchronous writes. Only in-range, naturally aligned accesses supported.
+// RAM starts at zero and persists across CPU reset; reset gates stores at top.
 module data_memory(
-    input clk,
-    input mem_write,
+    input clk, mem_write,
     input [2:0] funct3,
-    input [31:0] address,
-    input [31:0] write_data,
+    input [31:0] address, write_data,
     output reg [31:0] read_data
 );
     reg [7:0] memory [0:4095];
     integer i;
-    reg [7:0] byte_value;
-    reg [15:0] half_value;
-
-    initial begin
-        for (i = 0; i < 4096; i = i + 1)
-            memory[i] = 8'b0;
-    end
+    initial for (i=0; i<4096; i=i+1) memory[i]=0;
 
     always @(*) begin
-        byte_value = memory[address[11:0]];
-        half_value = {memory[(address[11:0] + 12'd1)], memory[address[11:0]]};
-        case (funct3)
-            3'b000: read_data = {{24{byte_value[7]}}, byte_value};
-            3'b001: read_data = {{16{half_value[15]}}, half_value};
-            3'b010: read_data = {memory[(address[11:0] + 12'd3)], memory[(address[11:0] + 12'd2)], memory[(address[11:0] + 12'd1)], memory[address[11:0]]};
-            3'b100: read_data = {24'b0, byte_value};
-            3'b101: read_data = {16'b0, half_value};
-            default: read_data = 32'b0;
-        endcase
+        read_data = 0;
+        if (address < 4096) begin
+            case (funct3)
+                3'b000: read_data = {{24{memory[address][7]}}, memory[address]};
+                3'b100: read_data = {24'b0, memory[address]};
+                3'b001: if (!address[0])
+                    read_data = {{16{memory[address+1][7]}}, memory[address+1], memory[address]};
+                3'b101: if (!address[0])
+                    read_data = {16'b0, memory[address+1], memory[address]};
+                3'b010: if (address[1:0] == 0)
+                    read_data = {memory[address+3], memory[address+2], memory[address+1], memory[address]};
+                default: read_data = 0;
+            endcase
+        end
     end
 
     always @(posedge clk) begin
-        if (mem_write) begin
+        if (mem_write && address < 4096) begin
             case (funct3)
-                3'b000: memory[address[11:0]] <= write_data[7:0];
-                3'b001: begin
-                    memory[address[11:0]] <= write_data[7:0];
-                    memory[address[11:0] + 12'd1] <= write_data[15:8];
+                3'b000: memory[address] <= write_data[7:0];
+                3'b001: if (!address[0]) begin
+                    memory[address] <= write_data[7:0];
+                    memory[address+1] <= write_data[15:8];
                 end
-                3'b010: begin
-                    memory[address[11:0]] <= write_data[7:0];
-                    memory[address[11:0] + 12'd1] <= write_data[15:8];
-                    memory[address[11:0] + 12'd2] <= write_data[23:16];
-                    memory[address[11:0] + 12'd3] <= write_data[31:24];
+                3'b010: if (address[1:0] == 0) begin
+                    memory[address] <= write_data[7:0];
+                    memory[address+1] <= write_data[15:8];
+                    memory[address+2] <= write_data[23:16];
+                    memory[address+3] <= write_data[31:24];
                 end
                 default: begin end
             endcase

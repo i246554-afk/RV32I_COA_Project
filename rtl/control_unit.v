@@ -2,10 +2,10 @@ module control_unit(
     input [31:0] instruction,
     input branch_equal,
     input branch_less,
-    output reg pc_sel,
+    output pc_sel,
     output reg [2:0] imm_sel,
     output reg reg_write,
-    output reg unsigned_compare,
+    output unsigned_compare,
     output reg a_sel,
     output reg b_sel,
     output reg [3:0] alu_sel,
@@ -16,11 +16,12 @@ module control_unit(
     wire [2:0] funct3 = instruction[14:12];
     wire funct7_bit5 = instruction[30];
 
+    assign unsigned_compare = (opcode == 7'b1100011) && funct3[1];
+    branch_decision next_pc_control(instruction, branch_equal, branch_less, pc_sel);
+
     always @(*) begin
-        pc_sel = 1'b0;
         imm_sel = 3'b000;
         reg_write = 1'b0;
-        unsigned_compare = 1'b0;
         a_sel = 1'b0;
         b_sel = 1'b0;
         alu_sel = 4'b0000;
@@ -80,20 +81,9 @@ module control_unit(
                 b_sel = 1'b1;
                 imm_sel = 3'b010;
                 alu_sel = 4'b0000;
-                unsigned_compare = funct3[1];
-                case (funct3)
-                    3'b000: pc_sel = branch_equal;
-                    3'b001: pc_sel = !branch_equal;
-                    3'b100: pc_sel = branch_less;
-                    3'b101: pc_sel = !branch_less;
-                    3'b110: pc_sel = branch_less;
-                    3'b111: pc_sel = !branch_less;
-                    default: pc_sel = 1'b0;
-                endcase
             end
 
             7'b1101111: begin // JAL
-                pc_sel = 1'b1;
                 imm_sel = 3'b100;
                 reg_write = 1'b1;
                 a_sel = 1'b1;
@@ -103,7 +93,6 @@ module control_unit(
             end
 
             7'b1100111: begin // JALR
-                pc_sel = 1'b1;
                 imm_sel = 3'b000;
                 reg_write = 1'b1;
                 b_sel = 1'b1;
@@ -128,5 +117,19 @@ module control_unit(
 
             default: begin end
         endcase
+        // Unsupported encodings have no architectural side effect.
+        if (opcode == 7'b0110011 &&
+            !(instruction[31:25] == 7'b0000000 ||
+              (instruction[31:25] == 7'b0100000 && (funct3 == 0 || funct3 == 5))))
+            reg_write = 0;
+        if (opcode == 7'b0010011 &&
+            ((funct3 == 1 && instruction[31:25] != 0) ||
+             (funct3 == 5 && instruction[31:25] != 0 && instruction[31:25] != 7'b0100000)))
+            reg_write = 0;
+        if (opcode == 7'b0000011 &&
+            !(funct3 == 0 || funct3 == 1 || funct3 == 2 || funct3 == 4 || funct3 == 5))
+            reg_write = 0;
+        if (opcode == 7'b0100011 && funct3 > 2) mem_write = 0;
+        if (opcode == 7'b1100111 && funct3 != 0) reg_write = 0;
     end
 endmodule
