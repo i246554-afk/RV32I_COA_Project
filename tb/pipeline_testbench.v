@@ -5,6 +5,7 @@ module pipeline_testbench #(
     parameter PROGRAM = "programs/isa.hex",
     parameter EXPECTED = "programs/isa.expected",
     parameter TRACE = "results/isa.vcd",
+    parameter TRACE_TEXT = "results/isa-retire.txt",
     parameter [31:0] DONE_PC = 32'h230,
     parameter EXPECTED_STALLS = -1,
     parameter CHECK_BENEFIT = 0
@@ -18,6 +19,7 @@ module pipeline_testbench #(
     rv32i_pipeline #(.PROGRAM_FILE(PROGRAM),.DYNAMIC_PREDICTOR(0)) st(clk,reset,st_pc,st_inst,st_alu,st_stall,st_flush);
 
     reg [63:0] sc_trace[0:511], dy_trace[0:511], st_trace[0:511];
+    integer trace_fd;
     integer cycles=0, sc_count=0, dy_count=0, st_count=0;
     integer sc_cycles=0, dy_cycles=0, st_cycles=0;
     integer dy_stalls=0, st_stalls=0, dy_flushes=0, st_flushes=0;
@@ -27,6 +29,7 @@ module pipeline_testbench #(
     always @(posedge clk) if (!reset) begin
         cycles=cycles+1;
         if (!sc_done) begin
+            $fdisplay(trace_fd,"%08h %08h %08h %08h %0d",sc_pc,sc_inst,sc_alu,sc.write_back_data,sc.reg_write && sc_inst[11:7]!=0);
             sc_trace[sc_count]={sc_pc,sc_inst}; sc_count=sc_count+1;
             if (sc_pc==DONE_PC) begin sc_done=1; sc_cycles=cycles; end
         end
@@ -87,6 +90,8 @@ module pipeline_testbench #(
     reg [31:0] value;
     reg [1023:0] line;
     initial begin
+        trace_fd=$fopen(TRACE_TEXT,"w");
+        if(trace_fd==0) $fatal(1,"Cannot open trace file");
         $dumpfile(TRACE); $dumpvars(0,pipeline_testbench);
         #12; reset=0;
         wait(sc_done && dy_done && st_done);
@@ -116,6 +121,7 @@ module pipeline_testbench #(
             end
         end
         $fclose(fd);
+        $fclose(trace_fd);
         if(signatures==0) $fatal(1,"No signatures checked");
         if(EXPECTED_STALLS>=0 && (dy_stalls!=EXPECTED_STALLS || st_stalls!=EXPECTED_STALLS))
             $fatal(1,"Unexpected load-use stall count: dynamic=%0d static=%0d",dy_stalls,st_stalls);
@@ -135,7 +141,7 @@ endmodule
 module hazard_testbench;
     pipeline_testbench #(
         .PROGRAM("programs/hazards.hex"), .EXPECTED("programs/hazards.expected"),
-        .TRACE("results/hazards.vcd"), .DONE_PC(32'h88),
+        .TRACE("results/hazards.vcd"), .TRACE_TEXT("results/hazards-retire.txt"), .DONE_PC(32'h88),
         .EXPECTED_STALLS(3), .CHECK_BENEFIT(1)
     ) test();
 endmodule
