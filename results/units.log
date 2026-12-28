@@ -1,0 +1,10 @@
+Forwarding and hazard logic
+PASS priority, load exclusion, source use, invalid-stage and x0 checks
+PASS predictor outcome=1 state=10 predicted PC=0000001c
+PASS predictor outcome=1 state=11 predicted PC=0000001c
+PASS predictor outcome=1 state=11 predicted PC=0000001c
+PASS predictor outcome=0 state=10 predicted PC=0000001c
+PASS predictor outcome=0 state=01 predicted PC=00000024
+PASS predictor outcome=0 state=00 predicted PC=00000024
+PASS predictor outcome=0 state=00 predicted PC=00000024
+*** ALL UNIT TESTS PASSED ***

@@ -1,0 +1,35 @@
+VCD info: dumpfile results/original.vcd opened for output.
+PASS: SUB x8 = 10
+x0 = 00000000
+x1 = 000000c0
+x2 = 000000c8
+x3 = 0000001e
+x4 = 0000001e
+x5 = fffffff0
+x6 = 00000020
+x7 = 00000001
+x8 = 00000055
+x9 = 0000001e
+x10 = 0000001e
+x11 = 00000014
+x12 = 00000003
+x13 = 00000050
+x14 = 0000000a
+x15 = fffffff0
+x16 = fffffffc
+x17 = 0000000f
+x18 = 00000001
+x19 = 00000000
+x20 = 000000a0
+x21 = 0000000e
+x22 = 0000000f
+x23 = 00000005
+x24 = 00000001
+x25 = 00000001
+x26 = 12345000
+x27 = 00001070
+x28 = ffffffff
+x29 = ffffffff
+x30 = 000000ff
+x31 = 0000fff0
+*** ALL TESTS PASSED ***

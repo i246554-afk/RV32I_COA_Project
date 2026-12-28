@@ -1,0 +1,16 @@
+VCD info: dumpfile results/hazards.vcd opened for output.
+PASS signature [00000100] = 0000000e
+PASS signature [00000104] = 00000022
+PASS signature [00000108] = 00000044
+PASS signature [0000010c] = 00000022
+PASS signature [00000110] = 00000000
+PASS signature [00000048] = 00000000
+PASS signature [00000114] = 0000000c
+PASS signature [00000118] = 00000000
+PASS signature [0000011c] = 00000006
+PASS: 9 signatures, identical retirement trace (48 instructions), all 32 registers and 4096 RAM bytes
+Single-cycle cycles=48
+Dynamic cycles=61 stalls=3 redirects=3 conditional branches=7 mispredictions=3
+Static cycles=67 stalls=3 redirects=6 conditional branches=7 mispredictions=6
+Forwarding EX/MEM events=15 MEM/WB events=4
+*** ALL PIPELINE TESTS PASSED ***
